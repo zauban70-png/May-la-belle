@@ -38,9 +38,9 @@
     <style>
         /* Animated soft romantic gradient background */
         body {
-            background: linear-gradient(-45deg, #fff9f5, #fce4ec, #f7dbe6, #fff2e6);
+            background: linear-gradient(-45deg, #fff5f7, #fce4ec, #f8d5e3, #fff0e5);
             background-size: 400% 400%;
-            animation: romanticBg 18s ease infinite;
+            animation: romanticBg 16s ease infinite;
             overflow: hidden;
             touch-action: pan-y;
             -webkit-tap-highlight-color: transparent;
@@ -61,22 +61,76 @@
         #bg-canvas { z-index: 0; }
         #confetti-canvas { z-index: 60; }
 
+        /* Ambient floating glow orbs */
+        .glow-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(75px);
+            pointer-events: none;
+            z-index: 1;
+            animation: floatOrb 12s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 340px; height: 340px;
+            background: rgba(244, 143, 177, 0.35);
+            top: -80px; left: -60px;
+        }
+        .orb-2 {
+            width: 300px; height: 300px;
+            background: rgba(232, 210, 132, 0.28);
+            bottom: -60px; right: -50px;
+            animation-delay: -4s;
+        }
+        .orb-3 {
+            width: 240px; height: 240px;
+            background: rgba(216, 27, 96, 0.14);
+            top: 40%; right: 15%;
+            animation-delay: -8s;
+        }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(28px, -24px) scale(1.08); }
+        }
+
         /* Glassmorphic slide card */
         .glass-card {
-            background: rgba(255, 255, 255, 0.76);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(200, 162, 74, 0.28);
-            box-shadow: 0 24px 60px -18px rgba(176, 42, 91, 0.16),
-                        0 4px 16px rgba(200, 162, 74, 0.08);
+            background: rgba(255, 255, 255, 0.80);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 28px 65px -16px rgba(176, 42, 91, 0.20),
+                0 0 0 1px rgba(200, 162, 74, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
         }
 
         .glass-pill {
-            background: rgba(255, 255, 255, 0.82);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(200, 162, 74, 0.3);
-            box-shadow: 0 8px 24px -8px rgba(176, 42, 91, 0.15);
+            box-shadow: 0 8px 24px -8px rgba(176, 42, 91, 0.16);
+        }
+
+        /* Subtle shimmer on primary CTA buttons */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #b02a5b 0%, #d81b60 100%);
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -120%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+            transform: skewX(-20deg);
+            animation: shimmer 3.8s infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -120%; }
+            35% { left: 140%; }
+            100% { left: 140%; }
         }
 
         /* Slide transitions */
@@ -127,19 +181,22 @@
             opacity: 1;
             transform: translateY(0);
         }
-        .slide.active .delay-1 { transition-delay: 0.1s; }
-        .slide.active .delay-2 { transition-delay: 0.24s; }
-        .slide.active .delay-3 { transition-delay: 0.38s; }
-        .slide.active .delay-4 { transition-delay: 0.52s; }
+        .slide.active .delay-1 { transition-delay: 0.08s; }
+        .slide.active .delay-2 { transition-delay: 0.20s; }
+        .slide.active .delay-3 { transition-delay: 0.32s; }
+        .slide.active .delay-4 { transition-delay: 0.44s; }
 
         /* Activity card selection state */
         .activity-card {
             transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
         }
+        .activity-card:hover {
+            transform: translateY(-2px);
+        }
         .activity-card.selected {
-            background: rgba(176, 42, 91, 0.08);
+            background: linear-gradient(135deg, rgba(252, 228, 236, 0.85), rgba(255, 255, 255, 0.95));
             border-color: #b02a5b;
-            box-shadow: 0 12px 26px -10px rgba(176, 42, 91, 0.28);
+            box-shadow: 0 14px 28px -10px rgba(176, 42, 91, 0.30);
             transform: translateY(-2px);
         }
         .activity-card.selected .act-check {
@@ -183,8 +240,8 @@
 
         /* Gold divider */
         .gold-divider {
-            height: 1px;
-            width: 78px;
+            height: 1.5px;
+            width: 90px;
             background: linear-gradient(90deg, transparent, #c8a24a, transparent);
         }
 
@@ -219,12 +276,17 @@
         }
 
         /* Soft custom scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar { width: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(176, 42, 91, 0.26); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb { background: rgba(176, 42, 91, 0.28); border-radius: 999px; }
     </style>
 </head>
 <body class="font-sans text-roseDark h-screen w-screen relative select-none antialiased">
+
+    <!-- Ambient glowing background orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
 
     <!-- Background floating petals/hearts -->
     <canvas id="bg-canvas"></canvas>
@@ -258,7 +320,7 @@
                     <span class="eq-bar"></span>
                     <span class="eq-bar"></span>
                 </div>
-                <span id="music-track-name" class="hidden sm:inline max-w-[130px] truncate">Piano Doux</span>
+                <span id="music-track-name" class="hidden sm:inline max-w-[130px] truncate">musique</span>
             </button>
 
             <div class="hidden md:flex items-center pl-1 pr-1">
@@ -284,9 +346,11 @@
 
         <!-- SLIDE 1: Accueil -->
         <section class="slide active" data-index="0">
-            <div class="glass-card rounded-[2rem] w-full max-w-2xl px-6 py-10 sm:px-12 sm:py-14 text-center flex flex-col items-center">
-                <div class="reveal delay-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush/90 border border-gold/30 text-[11px] uppercase tracking-[0.2em] text-gold font-semibold mb-6">
+            <div class="glass-card rounded-[2.25rem] w-full max-w-2xl px-6 py-10 sm:px-12 sm:py-14 text-center flex flex-col items-center max-h-full overflow-y-auto">
+                <div class="reveal delay-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush/90 border border-gold/35 text-[11px] uppercase tracking-[0.22em] text-gold font-semibold mb-6 shadow-sm">
+                    <span>✨</span>
                     <span>Une petite attention</span>
+                    <span>✨</span>
                 </div>
 
                 <h1 id="view-cover-title" class="reveal delay-2 font-serif text-4xl sm:text-6xl font-semibold text-roseDark leading-tight mb-3">
@@ -300,7 +364,7 @@
                 </p>
 
                 <button id="btn-start" type="button"
-                    class="reveal delay-4 px-8 py-3.5 rounded-full bg-roseDeep text-white text-sm sm:text-base font-medium shadow-lg shadow-roseDeep/25 hover:bg-rosePrimary hover:scale-105 transition-all active:scale-95 flex items-center gap-2">
+                    class="reveal delay-4 btn-shimmer px-9 py-3.5 rounded-full text-white text-sm sm:text-base font-medium shadow-xl shadow-roseDeep/30 hover:scale-105 transition-all active:scale-95 flex items-center gap-2">
                     <span>Commencer</span>
                     <span>💖</span>
                 </button>
@@ -309,21 +373,22 @@
 
         <!-- SLIDE 2: Le message -->
         <section class="slide" data-index="1">
-            <div class="glass-card rounded-[2rem] w-full max-w-xl px-7 py-10 sm:px-12 sm:py-12 text-center relative overflow-hidden">
-                <div class="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-blush blur-2xl opacity-75 pointer-events-none"></div>
-                <div class="absolute -bottom-8 -left-8 w-28 h-28 rounded-full bg-goldSoft/40 blur-2xl opacity-65 pointer-events-none"></div>
+            <div class="glass-card rounded-[2.25rem] w-full max-w-xl px-7 py-8 sm:px-12 sm:py-11 text-center relative overflow-y-auto max-h-full">
+                <div class="reveal delay-1 w-16 h-16 mx-auto mb-4 rounded-2xl bg-blush/80 border border-gold/25 flex items-center justify-center text-3xl shadow-inner heartbeat">
+                    💌
+                </div>
 
-                <div class="reveal delay-1 text-4xl mb-4 heartbeat inline-block">💌</div>
-
-                <h2 id="view-msg-title" class="reveal delay-1 font-serif text-2xl sm:text-3xl font-semibold text-roseDark mb-4">
+                <h2 id="view-msg-title" class="reveal delay-1 font-serif text-xl sm:text-3xl font-semibold text-roseDark mb-4 leading-snug">
                     Le site et fait par ia mais tout le reste m appartient vraiment vraiment 🥺💗
                 </h2>
 
-                <div class="reveal delay-2 gold-divider mx-auto mb-6"></div>
+                <div class="reveal delay-2 gold-divider mx-auto mb-5"></div>
 
-                <p id="view-message" class="reveal delay-3 font-serif italic text-lg sm:text-xl text-roseDeep leading-relaxed mb-6">
-                    « Chaque moment passé avec toi rend mes journées plus douces et plus lumineuses. Alors j'avais juste envie de mettre le temps sur pause et de nous offrir une journée entière rien qu'à deux. »
-                </p>
+                <div class="reveal delay-3 rounded-2xl bg-white/55 border border-gold/20 p-5 mb-6 shadow-sm">
+                    <p id="view-message" class="font-serif italic text-base sm:text-xl text-roseDeep leading-relaxed">
+                        « Chaque moment passé avec toi rend mes journées plus douces et plus lumineuses. Alors j'avais juste envie de mettre le temps sur pause et de nous offrir une journée entière rien qu'à deux. »
+                    </p>
+                </div>
 
                 <p id="view-sender-preview" class="reveal delay-4 text-xs sm:text-sm font-medium text-gold tracking-wide">
                     — Ton admirateur
@@ -333,7 +398,7 @@
 
         <!-- SLIDE 3: Le choix de l'activité -->
         <section class="slide" data-index="2">
-            <div class="glass-card rounded-[2rem] w-full max-w-3xl px-5 py-7 sm:px-9 sm:py-9 text-center flex flex-col max-h-full">
+            <div class="glass-card rounded-[2.25rem] w-full max-w-3xl px-5 py-7 sm:px-9 sm:py-9 text-center flex flex-col max-h-full">
                 <p class="reveal delay-1 text-[11px] uppercase tracking-[0.22em] text-gold font-semibold mb-1.5">
                     Fais ton choix
                 </p>
@@ -344,7 +409,7 @@
                     Clique sur la carte de ton choix pour composer notre programme :
                 </p>
 
-                <div id="activities-grid" class="reveal delay-3 grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto pr-1 flex-1">
+                <div id="activities-grid" class="reveal delay-3 grid grid-cols-1 sm:grid-cols-2 gap-3.5 overflow-y-auto pr-1 flex-1">
                     <!-- Rendered dynamically -->
                 </div>
             </div>
@@ -352,22 +417,22 @@
 
         <!-- SLIDE 4: La date / le détail -->
         <section class="slide" data-index="3">
-            <div class="glass-card rounded-[2rem] w-full max-w-xl px-7 py-9 sm:px-10 sm:py-11 text-center">
+            <div class="glass-card rounded-[2.25rem] w-full max-w-xl px-7 py-8 sm:px-10 sm:py-11 text-center max-h-full overflow-y-auto">
                 <p class="reveal delay-1 text-[11px] uppercase tracking-[0.22em] text-gold font-semibold mb-1.5">
                     Les détails
                 </p>
-                <h2 id="view-detail-title" class="reveal delay-1 font-serif text-3xl sm:text-4xl font-semibold text-roseDark mb-5">
+                <h2 id="view-detail-title" class="reveal delay-1 font-serif text-3xl sm:text-4xl font-semibold text-roseDark mb-4">
                     Notre rendez-vous
                 </h2>
 
                 <div class="reveal delay-2 gold-divider mx-auto mb-6"></div>
 
                 <div class="reveal delay-3 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left mb-5">
-                    <div class="rounded-2xl bg-cream/90 border border-gold/25 p-4">
+                    <div class="rounded-2xl bg-white/80 border border-gold/25 p-4 shadow-sm">
                         <div class="text-[11px] uppercase tracking-wider text-gold font-semibold mb-1">📅 Quand</div>
                         <div id="view-date" class="font-medium text-sm sm:text-base text-roseDark">Ce samedi</div>
                     </div>
-                    <div class="rounded-2xl bg-cream/90 border border-gold/25 p-4">
+                    <div class="rounded-2xl bg-white/80 border border-gold/25 p-4 shadow-sm">
                         <div class="text-[11px] uppercase tracking-wider text-gold font-semibold mb-1">📍 Heure &amp; Lieu</div>
                         <div id="view-time-place" class="font-medium text-sm sm:text-base text-roseDark">15h je t appele</div>
                     </div>
@@ -377,7 +442,7 @@
                     Choisit se que tu shouaite et kiff ta vie
                 </p>
 
-                <div class="reveal delay-4 rounded-2xl bg-blush/65 border border-roseDeep/15 p-4 text-left">
+                <div class="reveal delay-4 rounded-2xl bg-blush/70 border border-roseDeep/15 p-4 text-left shadow-inner">
                     <div class="text-[11px] uppercase tracking-wider text-roseDeep font-semibold mb-2">✨ Activité sélectionnée :</div>
                     <div id="view-selected-recap" class="flex flex-wrap gap-2 text-xs text-roseDark">
                         <!-- Rendered dynamically -->
@@ -388,10 +453,12 @@
 
         <!-- SLIDE 5: La grande question -->
         <section class="slide" data-index="4">
-            <div class="glass-card rounded-[2rem] w-full max-w-xl px-7 py-9 sm:px-12 sm:py-11 text-center relative">
+            <div class="glass-card rounded-[2.25rem] w-full max-w-xl px-7 py-8 sm:px-12 sm:py-11 text-center relative max-h-full overflow-y-auto">
                 <!-- Question State -->
                 <div id="question-state">
-                    <div class="reveal delay-1 text-5xl mb-3 heartbeat inline-block">🌹</div>
+                    <div class="reveal delay-1 w-16 h-16 mx-auto mb-3 rounded-2xl bg-blush/85 border border-gold/25 flex items-center justify-center text-4xl shadow-inner heartbeat">
+                        🌹
+                    </div>
                     <h2 id="view-final-question" class="reveal delay-2 font-serif text-3xl sm:text-4xl font-semibold text-roseDark leading-snug mb-3">
                         Veux-tu passer une journée ensemble ?
                     </h2>
@@ -404,17 +471,17 @@
                             Un petit mot doux ou une envie particulière ? (optionnel)
                         </label>
                         <textarea id="inp-guest-note" rows="2" placeholder="Écris-moi ce que tu as envie de dire... 💌"
-                            class="w-full px-3.5 py-2 rounded-2xl bg-white/85 border border-gold/30 text-xs sm:text-sm text-roseDark placeholder:text-roseDark/40 focus:outline-none focus:border-roseDeep resize-none"></textarea>
+                            class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-gold/30 text-xs sm:text-sm text-roseDark placeholder:text-roseDark/40 focus:outline-none focus:border-roseDeep resize-none shadow-sm"></textarea>
                     </div>
 
                     <div class="reveal delay-3 flex flex-col sm:flex-row items-center justify-center gap-3 min-h-[60px] relative">
                         <button id="btn-yes" type="button"
-                            class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-roseDeep text-white text-sm sm:text-base font-semibold shadow-lg shadow-roseDeep/30 hover:bg-rosePrimary hover:scale-105 transition-all active:scale-95">
+                            class="btn-shimmer w-full sm:w-auto px-8 py-3.5 rounded-full text-white text-sm sm:text-base font-semibold shadow-xl shadow-roseDeep/30 hover:scale-105 transition-all active:scale-95">
                             Oui, avec plaisir ! 💖
                         </button>
 
                         <button id="btn-no" type="button"
-                            class="w-full sm:w-auto px-6 py-3 rounded-full bg-white/85 text-roseDark/75 border border-roseDeep/20 text-sm font-medium hover:bg-white shadow-sm">
+                            class="w-full sm:w-auto px-6 py-3 rounded-full bg-white/90 text-roseDark/75 border border-roseDeep/20 text-sm font-medium hover:bg-white shadow-sm">
                             Peut-être...
                         </button>
                     </div>
@@ -422,7 +489,9 @@
 
                 <!-- Confirmation State -->
                 <div id="accepted-state" class="hidden">
-                    <div class="text-5xl mb-3 heartbeat inline-block">🥰</div>
+                    <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-blush/85 border border-gold/25 flex items-center justify-center text-4xl shadow-inner heartbeat">
+                        🥰
+                    </div>
                     <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-roseDark mb-3">
                         C'est un grand OUI !
                     </h2>
@@ -513,7 +582,7 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold uppercase tracking-wider text-roseDeep mb-1">Ta signature</label>
-                            <input id="inp-sender" type="text" placeholder="Ex : Lucas"
+                            <input id="inp-sender" type="text" placeholder="Ex : Zauban"
                                 class="w-full px-3.5 py-2 rounded-xl bg-white border border-gold/30 text-sm text-roseDark focus:outline-none focus:border-roseDeep">
                         </div>
                     </div>
@@ -630,7 +699,7 @@
                     <div class="p-4 rounded-2xl bg-blush/55 border border-gold/25 space-y-1.5 text-xs text-roseDark/80 leading-relaxed">
                         <p class="font-semibold text-roseDeep">Recevoir sa réponse automatiquement 💌</p>
                         <p>
-                            Choisis <strong>Formspree</strong> ou <strong>Web3Forms</strong> ci-dessous. Dès qu'elle clique sur « Oui, avec plaisir ! », tu reçois son choix et son petit mot par e-mail. Si rien n'est configuré, le site fonctionne tout de même parfaitement en local.
+                            Choisis <strong>Formspree</strong> ou <strong>Web3Forms</strong> ci-dessous. Dès qu'elle clique sur « Oui, avec plaisir ! », tu reçois son choix et son petit mot par e-mail.
                         </p>
                     </div>
 
@@ -691,10 +760,7 @@
         (function () {
             'use strict';
 
-            /* =========================================================
-               1. DEFAULT STATE & SAFE LOCALSTORAGE
-            ========================================================= */
-            const STORAGE_KEY = 'invitation_romantique_v4';
+            const STORAGE_KEY = 'invitation_romantique_v7';
 
             const DEFAULT_STATE = {
                 recipient: 'Maylee la plus belle',
@@ -707,12 +773,12 @@
                 timePlace: '15h je t appele',
                 detailNote: 'Choisit se que tu shouaite et kiff ta vie',
                 finalQuestion: 'Veux-tu passer une journée ensemble ?',
-                track: 'piano',
+                track: 'custom',
                 volume: 0.55,
                 notifyEnabled: true,
                 notifyProvider: 'web3forms',
                 formspreeUrl: '',
-                web3formsKey: '',
+                web3formsKey: '9e5f0ffd-ded5-4deb-8091-662326e3af4d',
                 activities: [
                     { id: 'a1', emoji: '🤡', title: 'Power point', desc: "On doit convaincre l'autre avec un power point sur un thème", selected: true },
                     { id: 'a2', emoji: '✨', title: 'Just discuter', desc: 'Just discuter ehehehe', selected: false },
@@ -742,9 +808,7 @@
             function saveState() {
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                } catch (e) {
-                    // Ignore quota or privacy errors
-                }
+                } catch (e) {}
             }
 
             let state = loadState();
@@ -755,9 +819,6 @@
                 });
             }
 
-            /* =========================================================
-               2. DOM REFERENCES
-            ========================================================= */
             const slides = Array.from(document.querySelectorAll('.slide'));
             const totalSlides = slides.length;
             let currentSlide = 0;
@@ -791,9 +852,6 @@
             const bgCanvas = document.getElementById('bg-canvas');
             const confettiCanvas = document.getElementById('confetti-canvas');
 
-            /* =========================================================
-               3. RENDER SLIDES CONTENT
-            ========================================================= */
             function getSelectedActivities() {
                 return state.activities.filter(function (a) { return a.selected; });
             }
@@ -808,7 +866,7 @@
                 }
                 chosen.forEach(function (act) {
                     const span = document.createElement('span');
-                    span.className = 'inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/90 border border-roseDeep/20 text-xs font-medium text-roseDeep shadow-sm';
+                    span.className = 'inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/95 border border-roseDeep/20 text-xs font-medium text-roseDeep shadow-sm';
                     span.textContent = (act.emoji || '✨') + ' ' + act.title;
                     containerEl.appendChild(span);
                 });
@@ -822,10 +880,10 @@
                 state.activities.forEach(function (act, idx) {
                     const card = document.createElement('button');
                     card.type = 'button';
-                    card.className = 'activity-card ' + (act.selected ? 'selected' : '') + ' relative rounded-2xl bg-cream/90 border border-gold/25 p-4 text-left flex items-start gap-3 hover:border-roseDeep/50 focus:outline-none';
+                    card.className = 'activity-card ' + (act.selected ? 'selected' : '') + ' relative rounded-2xl bg-white/80 border border-gold/25 p-4 text-left flex items-start gap-3 hover:border-roseDeep/50 focus:outline-none shadow-sm';
                     card.innerHTML =
-                        '<div class="act-check absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-roseDeep text-white text-[10px] flex items-center justify-center opacity-0 scale-50 transition-all">✓</div>' +
-                        '<div class="text-2xl sm:text-3xl shrink-0">' + escapeHtml(act.emoji || '✨') + '</div>' +
+                        '<div class="act-check absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-roseDeep text-white text-[10px] flex items-center justify-center opacity-0 scale-50 transition-all shadow-sm">✓</div>' +
+                        '<div class="w-11 h-11 rounded-xl bg-blush/80 flex items-center justify-center text-2xl shrink-0 shadow-inner">' + escapeHtml(act.emoji || '✨') + '</div>' +
                         '<div class="pr-5">' +
                             '<div class="font-serif text-base sm:text-lg font-semibold text-roseDark leading-tight">' + escapeHtml(act.title) + '</div>' +
                             '<div class="text-xs text-roseDark/65 mt-0.5 leading-snug">' + escapeHtml(act.desc) + '</div>' +
@@ -921,9 +979,6 @@
                 updateTrackUI();
             }
 
-            /* =========================================================
-               4. SLIDE NAVIGATION (Buttons, Dots, Keyboard, Touch)
-            ========================================================= */
             if (dotsContainer) {
                 dotsContainer.innerHTML = '';
                 slides.forEach(function (_, idx) {
@@ -943,7 +998,7 @@
                 if (dotsContainer) {
                     Array.from(dotsContainer.children).forEach(function (dot, idx) {
                         dot.className = idx === currentSlide
-                            ? 'h-2 w-7 rounded-full bg-roseDeep transition-all duration-300'
+                            ? 'h-2 w-7 rounded-full bg-roseDeep transition-all duration-300 shadow-sm'
                             : 'h-2 w-2 rounded-full bg-roseDeep/25 hover:bg-roseDeep/50 transition-all duration-300';
                     });
                 }
@@ -982,7 +1037,6 @@
                 if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
             });
 
-            // Mobile touch swipe
             let touchStartX = 0;
             const slidesContainer = document.getElementById('slides-container');
             if (slidesContainer) {
@@ -1003,9 +1057,6 @@
                 }, { passive: true });
             }
 
-            /* =========================================================
-               5. AUDIO ENGINE (Web Audio API + Local File Import)
-            ========================================================= */
             const TRACK_LABELS = {
                 piano: 'Piano Doux',
                 musicbox: 'Boîte à Musique',
@@ -1020,9 +1071,10 @@
             let isPlaying = false;
             let isMuted = false;
 
-            let customAudioEl = null;
-            let customAudioUrl = null;
-            let customFileName = '';
+            let customAudioEl = new Audio('musique.mp3');
+            customAudioEl.loop = true;
+            let customAudioUrl = 'musique.mp3';
+            let customFileName = 'musique.mp3';
 
             const PIANO_CHORDS = [
                 [261.63, 329.63, 392.00, 493.88],
@@ -1268,7 +1320,7 @@
                 inpAudioFile.addEventListener('change', function (e) {
                     const file = e.target.files && e.target.files[0];
                     if (!file) return;
-                    if (customAudioUrl) {
+                    if (customAudioUrl && customAudioUrl !== 'musique.mp3') {
                         URL.revokeObjectURL(customAudioUrl);
                     }
                     customAudioUrl = URL.createObjectURL(file);
@@ -1290,9 +1342,6 @@
                 });
             }
 
-            /* =========================================================
-               6. FINAL QUESTION & SILENT EMAIL NOTIFICATION
-            ========================================================= */
             const btnYes = document.getElementById('btn-yes');
             const btnNo = document.getElementById('btn-no');
             let noAttempts = 0;
@@ -1381,9 +1430,7 @@
                             })
                             .catch(function () {});
                     }
-                } catch (e) {
-                    // Fail silently to keep the experience uninterrupted
-                }
+                } catch (e) {}
             }
 
             function acceptInvitation() {
@@ -1416,9 +1463,6 @@
             const btnMoreConfetti = document.getElementById('btn-more-confetti');
             if (btnMoreConfetti) btnMoreConfetti.addEventListener('click', launchConfetti);
 
-            /* =========================================================
-               7. CUSTOMIZE MODAL & TABS
-            ========================================================= */
             function updateProviderBoxes() {
                 const isWeb3 = state.notifyProvider === 'web3forms';
                 const fBox = document.getElementById('provider-formspree-box');
@@ -1561,9 +1605,6 @@
                 });
             }
 
-            /* =========================================================
-               8. FLOATING PETALS & CONFETTI CANVASES
-            ========================================================= */
             const bgCtx = bgCanvas ? bgCanvas.getContext('2d') : null;
             const cCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
             let petals = [];
@@ -1690,9 +1731,6 @@
                 }
             }
 
-            /* =========================================================
-               9. INITIALIZATION
-            ========================================================= */
             window.addEventListener('resize', resizeCanvases);
             renderView();
             updateNavUI();
